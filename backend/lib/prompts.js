@@ -12,6 +12,7 @@ export function buildMonitorPrompt({
   windowSpeakingStats,
   cumulativeSpeakingStats,
   recentTranscript,
+  longThresholdMin = 20,
 }) {
   const transcriptText = recentTranscript
     .map(c => `[${formatTime(c.timestamp)}] ${c.speakerIdentity}: ${c.text}`)
@@ -56,7 +57,7 @@ Rules for filling the fields:
   circling a topic without anyone saying anything that resembles a
   decision, agreement, or commitment ("let's do X", "we'll go with Y",
   "agreed", "I'll take that on", etc.). Otherwise false.
-- meeting_running_long: true if elapsed minutes is at least 20 AND the
+- meeting_running_long: true if elapsed minutes is at least ${longThresholdMin} AND the
   conversation does not appear to be wrapping up.
 - current_topic: a concise phrase (5–10 words max) naming the topic and
   its key angle (e.g. "Q3 budget and cost-cutting areas",
@@ -72,10 +73,17 @@ Rules for filling the fields:
   };
 }
 
-export function buildSummaryPrompt({ fullTranscript, participantNames }) {
+export function buildSummaryPrompt({ fullTranscript, participantNames, nudgeLog = [] }) {
   const transcriptText = fullTranscript
     .map(c => `[${formatTime(c.timestamp)}] ${c.speakerIdentity}: ${c.text}`)
     .join('\n');
+
+  const nudgeText = nudgeLog.length > 0
+    ? nudgeLog.map(n => {
+        const who = n.recipientIdentity || 'all participants';
+        return `[${formatTime(n.deliveredAt)}] ${n.nudgeType} nudge → ${who}`;
+      }).join('\n')
+    : '(no nudges sent)';
 
   return {
     system:
@@ -86,9 +94,13 @@ export function buildSummaryPrompt({ fullTranscript, participantNames }) {
 Full meeting transcript:
 ${transcriptText}
 
+AI moderator interventions (nudges sent during the meeting):
+${nudgeText}
+
 Return ONLY this JSON shape (no prose, no code fences):
 {
   "summary": string (2-3 paragraphs in plain prose, no markdown),
+  "meeting_dynamics": string or null,
   "decisions": [string, ...],
   "action_items": [
     { "assignee": string, "description": string }
@@ -98,6 +110,9 @@ Return ONLY this JSON shape (no prose, no code fences):
 
 Guidance:
 - summary: cover the actual topics discussed, the tone, and the outcome.
+- meeting_dynamics: 1-2 sentences describing participation balance using the
+  nudge history as evidence. For example: who dominated, who was quiet, whether
+  the group struggled to decide. Return null if no nudges were sent.
 - decisions: only include things the group actually agreed on. If none, return [].
 - action_items: only include tasks where someone took on responsibility.
   The "assignee" must be one of the participant names listed above, OR

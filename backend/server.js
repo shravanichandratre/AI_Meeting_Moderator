@@ -60,6 +60,7 @@ app.post('/api/rooms/:roomCode/end', async (req, res) => {
     summary = await generateMeetingSummary({
       fullTranscript,
       participantNames: participants.map(p => p.identity),
+      nudgeLog: store.getNudgeLog(roomCode),
     });
   } catch (err) {
     console.error('[api] summary generation failed:', err);

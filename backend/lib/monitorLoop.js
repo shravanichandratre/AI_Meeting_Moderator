@@ -77,6 +77,7 @@ async function tick(roomCode) {
       windowSpeakingStats,
       cumulativeSpeakingStats: cumulativeStats,
       recentTranscript,
+      longThresholdMin: LONG_THRESHOLD_MIN,
     });
   } catch (err) {
     console.error('[monitor] analyzeMeetingWindow failed:', err);
@@ -91,6 +92,8 @@ async function tick(roomCode) {
     elapsedMinutes,
     noDecisionThresholdMin: NO_DECISION_THRESHOLD_MIN,
     longThresholdMin: LONG_THRESHOLD_MIN,
+    windowSpeakingStats,
+    participantNames: participants.map(p => p.identity),
   });
 
   for (const nudge of nudges) {
