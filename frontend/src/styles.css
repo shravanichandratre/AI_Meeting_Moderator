@@ -1027,11 +1027,22 @@ input, textarea {
   margin-top: 4px;
 }
 
-.report-back {
+.report-actions {
   margin-top: 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.report-back {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+}
+
+.report-download {
+  margin-top: 0;
 }
 
 /* ---------- Loading state ---------- */
