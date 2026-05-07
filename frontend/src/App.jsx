@@ -54,13 +54,18 @@ export default function App() {
     <div className="app-shell">
       <header className="brand">
         <div className="brand-mark">
-          ai meeting <em className="ampersand">&</em> moderator
+          <em className="brand-q">Q</em>uorum
         </div>
+        <nav className="brand-nav">
+          <a className="brand-nav-link" href="#features">Features</a>
+          <a className="brand-nav-link" href="#pricing">Pricing</a>
+          <a className="brand-nav-link" href="#docs">Docs</a>
+        </nav>
         <div className="brand-meta">
-          <span>CMPE&nbsp;295B · SJSU</span>
           <span className={`brand-mode-pill ${serverMode === 'live' ? 'live' : ''}`}>
-            {serverMode === 'live' ? 'GROQ · LIVE' : serverMode === 'mock' ? 'MOCK MODE' : '...'}
+            {serverMode === 'live' ? 'AI · LIVE' : serverMode === 'mock' ? 'DEMO MODE' : '...'}
           </span>
+          <button className="brand-signin">Sign in</button>
         </div>
       </header>
 

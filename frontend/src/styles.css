@@ -99,27 +99,51 @@ input, textarea {
 .brand {
   position: relative;
   z-index: 2;
-  padding: 22px 36px;
+  padding: 18px 36px;
   border-bottom: 1px solid var(--line);
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
-  background: rgba(14, 13, 11, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(14, 13, 11, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .brand-mark {
   font-family: var(--display);
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--paper);
+}
+
+.brand-mark .brand-q {
+  color: var(--amber);
   font-style: italic;
 }
 
-.brand-mark .ampersand {
-  color: var(--amber);
-  font-style: italic;
+.brand-nav {
+  display: flex;
+  gap: 2px;
+  margin-left: 28px;
+}
+
+.brand-nav-link {
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--paper-dim);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-lg);
+  transition: color 0.15s, background 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.brand-nav-link:hover {
+  color: var(--paper);
+  background: var(--ink-4);
 }
 
 .brand-meta {
@@ -130,12 +154,12 @@ input, textarea {
   text-transform: uppercase;
   margin-left: auto;
   display: flex;
-  gap: 18px;
+  gap: 14px;
   align-items: center;
 }
 
 .brand-mode-pill {
-  padding: 3px 8px;
+  padding: 3px 9px;
   border: 1px solid var(--line-strong);
   border-radius: 99px;
   font-size: 10px;
@@ -144,6 +168,25 @@ input, textarea {
 .brand-mode-pill.live {
   border-color: var(--amber);
   color: var(--amber);
+}
+
+.brand-signin {
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--paper-dim);
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  padding: 6px 16px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.brand-signin:hover {
+  color: var(--paper);
+  border-color: var(--paper-dim);
 }
 
 /* ============================================================================
@@ -261,6 +304,15 @@ input, textarea {
   margin-bottom: 32px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.join-card-free {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+  text-transform: uppercase;
 }
 
 .field {
@@ -357,12 +409,11 @@ input, textarea {
 }
 
 .join-disclaimer {
-  margin-top: 48px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  margin-top: 32px;
+  font-family: var(--ui);
+  font-size: 12px;
   color: var(--paper-faint);
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 /* ============================================================================
@@ -1041,6 +1092,7 @@ input, textarea {
   }
   .pane-body { max-height: 50vh; }
   .brand { padding: 16px 20px; flex-wrap: wrap; }
-  .brand-meta { font-size: 9px; gap: 10px; width: 100%; margin-left: 0; margin-top: 8px; }
+  .brand-nav { display: none; }
+  .brand-meta { font-size: 9px; gap: 10px; margin-left: auto; }
   .report { padding: 36px 20px; }
 }

@@ -39,7 +39,7 @@ export default function PostMeetingReport({ roomCode, onBack }) {
       <div className="loading">
         <div className="spinner" />
         <div className="loading-text">Generating the meeting report…</div>
-        <div className="loading-mono">llama 3.3 · structured extraction</div>
+        <div className="loading-mono">Quorum AI · building your report</div>
       </div>
     );
   }
@@ -49,7 +49,7 @@ export default function PostMeetingReport({ roomCode, onBack }) {
 
   return (
     <div className="report">
-      <div className="report-eyebrow">Post-meeting report</div>
+      <div className="report-eyebrow">Quorum · Meeting Report</div>
       <h1 className="report-title">
         Room <em>"{roomCode}"</em>
       </h1>
@@ -156,7 +156,7 @@ export default function PostMeetingReport({ roomCode, onBack }) {
       </div>
 
       <button className="btn-secondary report-back" onClick={onBack}>
-        ← start a new meeting
+        ← New meeting
       </button>
     </div>
   );

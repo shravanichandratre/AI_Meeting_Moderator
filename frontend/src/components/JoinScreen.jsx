@@ -19,39 +19,39 @@ export default function JoinScreen({ onJoin, initialIdentity = '' }) {
   return (
     <div className="join">
       <div className="join-left">
-        <div className="join-eyebrow">A real-time multi-agent system</div>
+        <div className="join-eyebrow">AI-powered meeting intelligence</div>
         <h1 className="join-title">
           Meetings that<br />actually <em>finish.</em>
         </h1>
         <p className="join-lede">
-          A silent observer joins your room, watches who's talking, and quietly nudges
-          the right person at the right moment — quiet voices in, dominant voices out,
-          and a structured report waiting when you wrap.
+          Quorum joins every call as a silent AI moderator — tracking who speaks,
+          nudging the right people at the right moment, and handing you a structured
+          report the instant the call ends.
         </p>
 
         <div className="join-features">
           <div className="join-feature">
-            <div className="join-feature-label">Monitor Loop</div>
+            <div className="join-feature-label">Real-time Analysis</div>
             <div className="join-feature-text">
-              Llama&nbsp;3.3 reviews speaking patterns every 20 seconds.
+              Continuously monitors speaking patterns and meeting dynamics as they unfold.
             </div>
           </div>
           <div className="join-feature">
             <div className="join-feature-label">Private Nudges</div>
             <div className="join-feature-text">
-              Personalized prompts delivered only to you — no public callouts.
+              Discreet, personalized guidance delivered only to you — no public call-outs.
             </div>
           </div>
           <div className="join-feature">
             <div className="join-feature-label">Live Transcript</div>
             <div className="join-feature-text">
-              Web&nbsp;Speech&nbsp;API captures audio entirely in-browser.
+              Browser-native capture. No plugins, no downloads, no data leaving your device.
             </div>
           </div>
           <div className="join-feature">
-            <div className="join-feature-label">Structured Report</div>
+            <div className="join-feature-label">Instant Report</div>
             <div className="join-feature-text">
-              Decisions, action items, and unresolved questions when the meeting ends.
+              Decisions, owners, and open questions — structured and ready the moment you end.
             </div>
           </div>
         </div>
@@ -60,8 +60,8 @@ export default function JoinScreen({ onJoin, initialIdentity = '' }) {
       <div className="join-right">
         <form className="join-card" onSubmit={handleSubmit}>
           <div className="join-card-label">
-            <span>Join the room</span>
-            <span>01 / 01</span>
+            <span>Start your session</span>
+            <span className="join-card-free">Free · No signup required</span>
           </div>
 
           <div className="field">
@@ -84,23 +84,20 @@ export default function JoinScreen({ onJoin, initialIdentity = '' }) {
               type="text"
               value={room}
               onChange={e => setRoom(e.target.value)}
-              placeholder="demo-meeting"
+              placeholder="my-team-standup"
               maxLength={48}
             />
           </div>
 
           <button className="btn-primary" type="submit">
-            Enter the room <span className="arrow">→</span>
+            Start meeting <span className="arrow">→</span>
           </button>
 
-          {error && <div className="join-error">// {error}</div>}
+          {error && <div className="join-error">{error}</div>}
 
           <div className="join-disclaimer">
-            // Open the same room code in a second browser tab with a different name
-            <br />
-            // to simulate a multi-participant meeting.
-            <br />
-            // The moderator only nudges when there are at least two participants.
+            Share the same room code with your team to meet together.
+            Quorum's AI moderator activates once at least two participants have joined.
           </div>
         </form>
       </div>

@@ -24,11 +24,9 @@ export default function NudgePanel({ nudges, identity, onDismiss, serverMode }) 
       <div className="pane-body">
         {nudges.length === 0 && (
           <div className="nudge-empty">
-            The observer is watching.
+            Quorum is listening.
             <div className="nudge-empty-mono">
-              {serverMode === 'live'
-                ? '// llama 3.3 · monitor loop · 20s'
-                : '// mock heuristic · monitor loop · 20s'}
+              // AI moderator · monitoring live
             </div>
           </div>
         )}
