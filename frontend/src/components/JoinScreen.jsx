@@ -19,12 +19,12 @@ export default function JoinScreen({ onJoin, initialIdentity = '' }) {
   return (
     <div className="join">
       <div className="join-left">
-        <div className="join-eyebrow">AI-powered meeting intelligence</div>
+        {/* <div className="join-eyebrow">AI-powered meeting intelligence</div> */}
         <h1 className="join-title">
           Meetings that<br />actually <em>finish.</em>
         </h1>
         <p className="join-lede">
-          Quorum joins every call as a silent AI moderator — tracking who speaks,
+          Quorum joins every call as a silent AI moderator tracking who speaks,
           nudging the right people at the right moment, and handing you a structured
           report the instant the call ends.
         </p>
@@ -39,7 +39,7 @@ export default function JoinScreen({ onJoin, initialIdentity = '' }) {
           <div className="join-feature">
             <div className="join-feature-label">Private Nudges</div>
             <div className="join-feature-text">
-              Discreet, personalized guidance delivered only to you — no public call-outs.
+              Discreet, personalized guidance delivered only to you, no public call-outs.
             </div>
           </div>
           <div className="join-feature">
@@ -51,7 +51,7 @@ export default function JoinScreen({ onJoin, initialIdentity = '' }) {
           <div className="join-feature">
             <div className="join-feature-label">Instant Report</div>
             <div className="join-feature-text">
-              Decisions, owners, and open questions — structured and ready the moment you end.
+              Decisions, owners, and open questions structured and ready the moment you end.
             </div>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function JoinScreen({ onJoin, initialIdentity = '' }) {
         <form className="join-card" onSubmit={handleSubmit}>
           <div className="join-card-label">
             <span>Start your session</span>
-            <span className="join-card-free">Free · No signup required</span>
+            {/* <span className="join-card-free">Free · No signup required</span> */}
           </div>
 
           <div className="field">

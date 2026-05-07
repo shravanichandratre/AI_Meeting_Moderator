@@ -22,6 +22,14 @@ export default function App() {
   const [route, setRoute] = useState(parseHash());
   const [identity, setIdentity] = useState(() => sessionStorage.getItem('identity') || '');
   const [serverMode, setServerMode] = useState('?');
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark');
 
   useEffect(() => {
     const onHash = () => setRoute(parseHash());
@@ -56,15 +64,18 @@ export default function App() {
         <div className="brand-mark">
           <em className="brand-q">Q</em>uorum
         </div>
-        <nav className="brand-nav">
-          <a className="brand-nav-link" href="#features">Features</a>
-          <a className="brand-nav-link" href="#pricing">Pricing</a>
-          <a className="brand-nav-link" href="#docs">Docs</a>
-        </nav>
         <div className="brand-meta">
           <span className={`brand-mode-pill ${serverMode === 'live' ? 'live' : ''}`}>
             {serverMode === 'live' ? 'AI · LIVE' : serverMode === 'mock' ? 'DEMO MODE' : '...'}
           </span>
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          >
+            {theme === 'dark' ? '☀' : '☾'}
+          </button>
           <button className="brand-signin">Sign in</button>
         </div>
       </header>
