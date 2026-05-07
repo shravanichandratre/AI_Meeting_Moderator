@@ -14,15 +14,22 @@ import express from 'express';
 import cors from 'cors';
 import { createServer } from 'http';
 import { WebSocketServer } from 'ws';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
 import { store } from './lib/store.js';
 import { startMonitorLoop, stopMonitorLoop } from './lib/monitorLoop.js';
 import { generateMeetingSummary, isMockMode } from './lib/groqClient.js';
 
 const PORT = Number(process.env.PORT || 3001);
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
+
+// Serve the built React frontend in production
+const frontendDist = join(__dirname, '..', 'frontend', 'dist');
+app.use(express.static(frontendDist));
 
 // ---------------------------------------------------------------------------
 // REST endpoints
@@ -248,6 +255,11 @@ function broadcastParticipants(roomCode) {
     participants: store.getParticipants(roomCode),
   });
 }
+
+// Fallback — serve index.html for any non-API route (React hash routing)
+app.get('*', (_req, res) => {
+  res.sendFile(join(frontendDist, 'index.html'));
+});
 
 // ---------------------------------------------------------------------------
 httpServer.listen(PORT, () => {
