@@ -83,6 +83,14 @@ export default function PostMeetingReport({ roomCode, onBack }) {
         </div>
       </div>
 
+      {/* ----- Meeting dynamics ----- */}
+      {summary?.meeting_dynamics && (
+        <div className="report-section">
+          <div className="report-section-label">Meeting dynamics</div>
+          <div className="report-dynamics">{summary.meeting_dynamics}</div>
+        </div>
+      )}
+
       {/* ----- Decisions ----- */}
       <div className="report-section">
         <div className="report-section-label">Decisions reached</div>
