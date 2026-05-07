@@ -67,7 +67,8 @@ app.post('/api/rooms/:roomCode/end', async (req, res) => {
     return res.status(500).json({ error: 'Summary generation failed' });
   }
 
-  store.saveSummary(roomCode, summary);
+  const durationMinutes = Math.round((Date.now() - room.createdAt) / 60000 * 10) / 10;
+  store.saveSummary(roomCode, { ...summary, durationMinutes });
   stopMonitorLoop(roomCode);
 
   // Notify any still-connected clients
@@ -90,13 +91,7 @@ app.post('/api/rooms/:roomCode/end', async (req, res) => {
     nudgeLog: store.getNudgeLog(roomCode),
     transcript: fullTranscript,
     participants,
-    durationMinutes:
-      fullTranscript.length > 0
-        ? Math.round(
-            (fullTranscript[fullTranscript.length - 1].timestamp -
-              fullTranscript[0].timestamp) / 60000 * 10
-          ) / 10
-        : 0,
+    durationMinutes,
   });
 });
 
@@ -120,6 +115,7 @@ app.get('/api/rooms/:roomCode/report', (req, res) => {
     stats,
     nudgeLog: store.getNudgeLog(roomCode),
     participants: store.getParticipants(roomCode),
+    durationMinutes: summary?.durationMinutes || 0,
   });
 });
 
