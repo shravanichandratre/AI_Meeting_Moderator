@@ -76,7 +76,6 @@ export default function App() {
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
-          <button className="brand-signin">Sign in</button>
         </div>
       </header>
 
